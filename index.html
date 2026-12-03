@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trendama Backoffice — پنل بررسی</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Trendama Backoffice</h1>
+  <p>پنل بررسی نامزدها — فقط بررسی و تصمیم؛ بدون انتشار خودکار.</p>
+</header>
+
+<main>
+  <section aria-label="گروه‌ها">
+    <div class="chips" id="groupChips" role="group" aria-label="انتخاب گروه"></div>
+    <p class="counts" id="liveCounts">در حال دریافت تعدادهای زنده…</p>
+  </section>
+
+  <section aria-label="نامزدها">
+    <h2>نامزدها</h2>
+    <p class="status-line" id="sourceLine">در حال بارگذاری نامزدها…</p>
+    <div class="grid" id="candidateGrid"></div>
+  </section>
+
+  <section aria-label="خروجی تصمیم‌ها" class="export">
+    <h2>خروجی تصمیم‌ها</h2>
+    <p class="note" id="syncNote">تصمیم‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند (حالت محلی). پس از اتصال پل Apps Script، تصمیم‌ها با Google Sheet همگام می‌شوند.</p>
+    <div class="row">
+      <button class="btn btn-secondary" id="copyBtn" type="button">کپی تصمیم‌ها به‌صورت JSON</button>
+      <button class="btn btn-secondary" id="csvBtn" type="button">دانلود تصمیم‌ها به‌صورت CSV</button>
+    </div>
+    <textarea id="exportBox" readonly placeholder="تصمیم‌ها اینجا نمایش داده می‌شوند…" dir="ltr"></textarea>
+    <p class="status-line" id="exportStatus"></p>
+  </section>
+</main>
+
+<footer>Trendama Backoffice v1.0 — بدون ورود؛ فقط از طریق لینک ناشناس.</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
