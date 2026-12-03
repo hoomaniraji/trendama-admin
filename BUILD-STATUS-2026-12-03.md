@@ -1,5 +1,9 @@
 # Trendama Backoffice — build status 2026-12-03 ~07:00 EST
 
+## v1.0.3 — two user-reported bugs fixed (3 Dec ~12:10 EST)
+- **Video showed nothing:** root cause was DATA, not the player — every candidate in the Sheet CSV and in bundled candidates.json had an empty videoId (the 3 Dec verification found only ONE official YouTube video among the 7: Pikachu, Jazwares FjNkREr5-yU). Fix: bundled candidates.json now carries the verified facts (Pikachu videoId + ASINs: Pikachu B0G2296B3J, Play-Doh Kitchen B0G2TC2HG8, LEGO Turtle B0FMS7PPHV, NeeDoh B0DR3JPPTX, BRIO train B0CFXZG8WD; price bands updated for LEGO ~$9.61 CAD and NeeDoh ~$9.99), and app.js merges them into empty Sheet cells by title — the Sheet itself is never written by the panel (his "don't touch the input" rule). The other 6 cards honestly still show "ویدیو هنوز ثبت نشده" because no official video exists for them (verified).
+- **Chips didn't change the list:** root cause was CODE — renderCards() rendered all candidates regardless of selectedGroup; the chip only changed the per-card dropdown default (invisible). Fix: chips now filter the grid (decided group, else suggested group); new "همه" chip; filter status line ("نمایش: … — X از ۷ نامزد"); empty state with a "نمایش همهٔ نامزدها" button.
+
 ## Built and shipped
 - Repo: https://github.com/hoomaniraji/trendama-admin — main @ 59aa8e5, tags v1.0 / v1.0.1 / v1.0.2
   - v1.0 (ad555a4): panel (Persian RTL, static, no build step)

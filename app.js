@@ -35,15 +35,17 @@
   var SHEET_CSV_URL = (config.SHEET_CSV_URL || "").trim();
   var APPS_SCRIPT_URL = (config.APPS_SCRIPT_URL || "").trim();
 
-  var selectedGroup = "toys";
+  var selectedGroup = "all"; // "all" = show every candidate; a chip filters the list
   var candidates = [];
   var decisions = {}; // key = index in candidates array -> {decision, group, reason, date, sync}
+  var enrichment = {}; // title -> verified asin/videoId/priceBand from bundled candidates.json
   var DECISION_KEY = "trendama-backoffice-decisions-v1";
 
   var chipsEl = document.getElementById("groupChips");
   var countsEl = document.getElementById("liveCounts");
   var gridEl = document.getElementById("candidateGrid");
   var sourceLineEl = document.getElementById("sourceLine");
+  var filterLineEl = document.getElementById("filterLine");
   var syncNoteEl = document.getElementById("syncNote");
   var exportBoxEl = document.getElementById("exportBox");
   var exportStatusEl = document.getElementById("exportStatus");
@@ -68,6 +70,17 @@
   /* ---------- group chips ---------- */
   function renderChips() {
     chipsEl.innerHTML = "";
+    var all = document.createElement("button");
+    all.type = "button";
+    all.className = "chip";
+    all.textContent = "همه";
+    all.setAttribute("aria-pressed", selectedGroup === "all" ? "true" : "false");
+    all.addEventListener("click", function () {
+      selectedGroup = "all";
+      renderChips();
+      renderCards();
+    });
+    chipsEl.appendChild(all);
     GROUPS.forEach(function (g) {
       var b = document.createElement("button");
       b.type = "button";
@@ -81,6 +94,13 @@
       });
       chipsEl.appendChild(b);
     });
+  }
+
+  // A candidate belongs to the group he approved it into, else its suggested group.
+  function effectiveGroup(c, idx) {
+    var d = decisions[idx];
+    if (d && d.group) return d.group;
+    return c.suggestedGroup || "";
   }
 
   /* ---------- live counts ---------- */
@@ -148,6 +168,34 @@
       });
   }
 
+  /* The Sheet is the input and is never written by the panel. Verified facts
+     (official videoId, ASIN, price band) live in the bundled candidates.json;
+     empty Sheet cells are filled from it, matched by title. */
+  function normTitle(t) { return String(t || "").trim().toLowerCase(); }
+  function loadEnrichment() {
+    return fetch("candidates.json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        enrichment = {};
+        (Array.isArray(data) ? data : []).forEach(function (c) {
+          if (c && c.title) enrichment[normTitle(c.title)] = c;
+        });
+        return data;
+      })
+      .catch(function () { enrichment = {}; return []; });
+  }
+  function applyEnrichment() {
+    var filled = 0;
+    candidates.forEach(function (c) {
+      var e = enrichment[normTitle(c.title)];
+      if (!e) return;
+      ["asin", "videoId", "priceBand"].forEach(function (k) {
+        if (!c[k] && e[k]) { c[k] = e[k]; filled += 1; }
+      });
+    });
+    return filled;
+  }
+
   function loadCandidates() {
     if (SHEET_CSV_URL) {
       return fetch(SHEET_CSV_URL)
@@ -156,7 +204,11 @@
           var parsed = parseCsv(text);
           if (!parsed.length) throw new Error("empty CSV");
           candidates = parsed;
-          sourceLineEl.textContent = "منبع نامزدها: Google Sheet (CSV) — " + candidates.length + " نامزد.";
+          return loadEnrichment().then(function () {
+            var filled = applyEnrichment();
+            sourceLineEl.textContent = "منبع نامزدها: Google Sheet (CSV) — " + candidates.length + " نامزد." +
+              (filled ? " " + filled + " خانهٔ خالی با داده‌های تأییدشده تکمیل شد." : "");
+          });
         })
         .catch(function () { return loadBundled("CSV در دسترس نبود؛ از فایل همراه استفاده شد."); });
     }
@@ -190,10 +242,35 @@
   function renderCards() {
     gridEl.innerHTML = "";
     if (!candidates.length) {
+      filterLineEl.textContent = "";
       gridEl.innerHTML = '<p class="status-line">نامزدی برای نمایش نیست.</p>';
       return;
     }
+    var visible = [];
     candidates.forEach(function (c, idx) {
+      if (selectedGroup === "all" || effectiveGroup(c, idx) === selectedGroup) visible.push(idx);
+    });
+    var filterLabel = selectedGroup === "all" ? "همه" : (GROUP_LABEL[selectedGroup] || selectedGroup);
+    filterLineEl.textContent = "نمایش: " + filterLabel + " — " + visible.length + " از " + candidates.length + " نامزد.";
+    if (!visible.length) {
+      var empty = document.createElement("div");
+      empty.innerHTML = '<p class="status-line">برای این گروه نامزدی نیست.</p>';
+      var back = document.createElement("button");
+      back.type = "button";
+      back.className = "btn btn-secondary";
+      back.textContent = "نمایش همهٔ نامزدها";
+      back.addEventListener("click", function () {
+        selectedGroup = "all";
+        renderChips();
+        renderCards();
+      });
+      empty.appendChild(back);
+      gridEl.appendChild(empty);
+      renderExport();
+      return;
+    }
+    visible.forEach(function (idx) {
+      var c = candidates[idx];
       var card = document.createElement("article");
       card.className = "card";
       var d = decisions[idx];
