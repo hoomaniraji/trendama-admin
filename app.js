@@ -24,9 +24,10 @@
   GROUPS.forEach(function (g) { GROUP_LABEL[g.key] = g.label; });
 
   // Fallback live counts (bundled, used only when the live fetch fails). Total 52.
+  // Verified against the live service 2026-12-03 07:00 EST.
   var FALLBACK_COUNTS = {
     occasions: 3, tech: 1, home: 2, kitchen: 3, tools: 4, fitness: 9,
-    beauty: 9, outdoor: 4, pets: 2, jewelry: 2, fashion: 1, toys: 3, baby: 6
+    beauty: 9, outdoor: 4, pets: 5, jewelry: 3, fashion: 1, toys: 5, baby: 6
   };
   var LIVE_URL = "https://amazon-central-ten.vercel.app/api/amazon-data?site=trendama";
 
