@@ -35,3 +35,10 @@
 - v1.0.4 (ce13dfa): APPS_SCRIPT_URL wired into config.js — decisions now POST to the Decisions tab (app.js shows "همگام شد ✓" on success) as well as localStorage.
 - v1.0.5 (45cc3b7): footer version bump to match. Live-verified: trendama-admin.vercel.app serves v1.0.5 and config.js carries the /exec URL.
 - Render check 3 Dec 22:09 (cloud Env 2): panel loads, 7 cards, Pikachu video thumbnail present (3rd card), chips filter both ways, no errors — no defect found on the cloud side. Hooman still reports "هنوز خراب است" — cause unidentified; stale phone cache suspected (advised one refresh); asked him what exactly he sees.
+
+## v1.0.6 — videos added + total fixed (3 Dec 2026, ~22:30 EST)
+
+- Hooman's report "ویدیو نداریم" was right: only 1 of 7 cards (Pikachu) had a video — the other 6 have no official YouTube video at all (verified in the Christmas rounds 1–2).
+- Added 2 video-verified round-2 candidates as new rows in the sheet's Candidates tab (A9:I10, verified by read-back): Elf on the Shelf Elf Door Kit (B0CCQD5X5D, video gM3q9soTnek, under-10) and Melissa & Doug Countdown to Christmas Wooden Advent Calendar (B00EXYG7FG, video PbqkuhQP--0; .ca price still unchecked). Existing rows untouched. /exec now returns 9 candidates, 2 with videoId in the sheet; Pikachu's video still comes from the bundled enrichment, so the panel shows 3 videos total.
+- Counts bug found from his screenshot: the strip showed "مجموع 55" + "(counts offline)". The 55 was NOT stale data — renderCounts summed all groups including occasions, but the 3 occasion picks are also counted in their own category, so they were double-counted. Fix (app.js): occasions excluded from the total → 52 real picks. The "(counts offline)" label means the live fetch to amazon-central failed from his phone that moment (cold-start/connection); fallback per-group values were already correct.
+- v1.0.6 (8a82af3): total fix + footer version. Live-verified: panel serves v1.0.6, /exec returns 9 candidates.
