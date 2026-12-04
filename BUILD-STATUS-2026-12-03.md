@@ -23,6 +23,15 @@
 - After deploy: verify the panel loads, the 7 candidates render from the Sheet CSV, and the group counts show live numbers; then hand Hooman the URL.
 
 ## Still open after deploy (not this build)
-- Apps Script web-app deploy (one-time, browser): open the sheet → Extensions → Apps Script → paste apps-script/Code.gs → Deploy as web app (Execute as me, Anyone) → paste URL into config.js APPS_SCRIPT_URL → push + tag. Until then decisions live on Hooman's device + export only — the panel says so.
+- Apps Script web-app deploy: DONE 3 Dec 22:14 EST (see v1.0.4/v1.0.5 section above).
 - No login on the panel in v1 (unlisted URL); password gate is a later option if Hooman wants it.
 - trendama repo, amazon-central repo, and trendama.com were NOT touched.
+
+## v1.0.4 / v1.0.5 — Apps Script bridge deployed (3 Dec 2026, 22:14 EST)
+
+- Hooman signed in himself in the cloud browser as hoomaniraji@gmail.com (takeover; no saved password used — the saved Google password belongs to the Tisfoon account and is wrong for the personal account).
+- Apps Script project created bound to the sheet (project 1yak1rJGlcAKcfG32tKmMzc6Ndpb2N_Oz-UbHVEFUUpc0YxkH09psD5k2); Code.gs pasted exactly; deployed as Web app Version 1, Execute as Me, Anyone.
+- /exec URL: https://script.google.com/macros/s/AKfycbwxH__l5IW5G31e6Q7DWqyOLHRCCKhaYKdo8XFyLCWDGtT84qH_LM1p2uTDz8gQdmb-bA/exec — verified returning {"ok":true,"candidates":[...]} with all 7 candidates, status pending.
+- v1.0.4 (ce13dfa): APPS_SCRIPT_URL wired into config.js — decisions now POST to the Decisions tab (app.js shows "همگام شد ✓" on success) as well as localStorage.
+- v1.0.5 (45cc3b7): footer version bump to match. Live-verified: trendama-admin.vercel.app serves v1.0.5 and config.js carries the /exec URL.
+- Render check 3 Dec 22:09 (cloud Env 2): panel loads, 7 cards, Pikachu video thumbnail present (3rd card), chips filter both ways, no errors — no defect found on the cloud side. Hooman still reports "هنوز خراب است" — cause unidentified; stale phone cache suspected (advised one refresh); asked him what exactly he sees.
