@@ -49,3 +49,19 @@
 - The 6 video-less candidates (Bluey Heeler House, Play-Doh Super Sizzlin' Kitchen, NeeDoh Collection, LEGO Creator 3-in-1 Turtle, Classic wooden toy train set, Ski mugs) were moved out of the Candidates tab into a new «بدون ویدیو» tab in the same sheet (keeps the verification record). Candidates now holds only 3 rows, all with verified official videos + ASINs: Pikachu Puppetronic (B0G2296B3J, FjNkREr5-yU — videoId + ASIN now written in the sheet, no longer only via the bundled enrichment), Elf Door Kit (B0CCQD5X5D, gM3q9soTnek), Melissa & Doug Advent (B00EXYG7FG, PbqkuhQP--0).
 - /exec verified returning exactly 3 candidates, all with videoId. No code change, no version bump, no deploy needed — the panel reads the sheet.
 - Rule recorded in the refresh skill (method step 7) + MEMORY.md: new candidates go to Candidates ONLY with a verified official video; video-less products go to «بدون ویدیو».
+
+## v1.0.7 — suggested group auto-fills + chip counts + live-count retry (4 Dec 2026, ~06:35 EST)
+
+- Hooman's request (4 Dec 2026): «در پنل ادمین محصولات گروه پیشنهادیت باید در گروه مقصد به صورت اتوماتیک بیاد — اگر خواستیم عوضش می‌کنیم ولی معمولا پیشنهاداتت درسته».
+- Root cause found: the approve dropdown already tried to pre-select the suggested group, but it compared the Sheet value ("Kitchen", "Gadgets", "Self-care") against lowercase GROUPS keys ("kitchen", "tech", "beauty") — never equal, so the browser fell back to the first option (Occasions). The same mismatch broke chip filtering for capitalised suggested groups.
+- Fix (app.js): `normGroupKey()` normalizes any Sheet value to a GROUPS key (lowercase + Gadgets→tech, Self-care→beauty, Toys & Games→toys, Tools & DIY→tools). Used in `effectiveGroup()`, the dropdown pre-selection, and the "گروه پیشنهادی" display. The destination now defaults to the suggested group; Hooman changes it only when he wants to.
+- Chip candidate counts (planned v1.0.7, 3 Dec): each chip now shows its candidate count (e.g. "Toys (5)", "همه (30)"), counted via `effectiveGroup()`; `renderChips()` is called inside `renderCards()` so counts stay fresh after load and after decisions.
+- Live-count retry (planned v1.0.7, 3 Dec): `fetchLiveCounts()` retries once after 4s before falling back to the offline counts — the "(counts offline)" label means the live fetch failed from his phone at that moment (cold-start/connection); the fallback numbers are correct.
+- v1.0.7 (fcab7cf): app.js + index.html footer. Tag v1.0.7 pushed. Live-verified: trendama-admin.vercel.app serves v1.0.7, deployed app.js contains normGroupKey + the 4s retry.
+- Note: the earlier 'toys'→'Toys' sheet edit (4 Dec morning) is now harmless — the normalizer accepts both casings.
+
+## 4 Dec 2026 — candidate pool scaled to 30 (data change, no code version)
+
+- Hooman: «با این روش باید هزاران محصول بتونی پیدا کنی» — the candidate subagent scaled up: Candidates now holds 30 verified video candidates (verified via /exec — ALL have videoId). Groups: Toys 5, Kitchen 8, Outdoor 5, Pets 3, Fitness 2, Tools 2, Gadgets 2, Baby 1, Self-care 1, Fashion 1.
+- Only 11 have a verified .ca price band; 19 have an empty band (need Hooman's phone .ca price check before publishing). Notable: Fitbit Charge 6, Magna-Tiles, Leatherman Wave+, Ember Mug 2, Garmin Forerunner 55, SodaStream Terra, Nespresso Essenza Mini, KONG, YETI, Hydro Flask.
+- Video check remains the main filter — most checked products fail it (brand films don't count; only exact-product videos on the brand's own channel).
