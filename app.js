@@ -23,6 +23,22 @@
   var GROUP_LABEL = {};
   GROUPS.forEach(function (g) { GROUP_LABEL[g.key] = g.label; });
 
+  // Sheet values arrive in many shapes ("Kitchen", "Gadgets", "Self-care",
+  // "toys") but chips, filters and decisions all use GROUPS keys. Normalize
+  // so the suggested group always matches a key — otherwise the approve
+  // dropdown falls back to the first option (Occasions) and chip filtering
+  // misses the candidate entirely.
+  function normGroupKey(v) {
+    var s = String(v == null ? "" : v).trim().toLowerCase();
+    if (s === "gadgets" || s === "tech") return "tech";
+    if (s === "self-care" || s === "selfcare" || s === "beauty") return "beauty";
+    if (s === "toys & games" || s === "toys") return "toys";
+    if (s === "tools & diy" || s === "tools") return "tools";
+    if (s === "occasions") return "occasions";
+    var known = ["home", "kitchen", "fitness", "outdoor", "pets", "jewelry", "fashion", "baby"];
+    return known.indexOf(s) !== -1 ? s : "";
+  }
+
   // Fallback live counts (bundled, used only when the live fetch fails).
   // Verified against the live service 2026-12-03. Per-group values are
   // correct; note the 3 occasion picks are also counted in their own
@@ -72,10 +88,16 @@
   /* ---------- group chips ---------- */
   function renderChips() {
     chipsEl.innerHTML = "";
+    var candCounts = {};
+    GROUPS.forEach(function (g) { candCounts[g.key] = 0; });
+    candidates.forEach(function (c, idx) {
+      var k = effectiveGroup(c, idx);
+      if (candCounts.hasOwnProperty(k)) candCounts[k] += 1;
+    });
     var all = document.createElement("button");
     all.type = "button";
     all.className = "chip";
-    all.textContent = "همه";
+    all.textContent = "همه (" + candidates.length + ")";
     all.setAttribute("aria-pressed", selectedGroup === "all" ? "true" : "false");
     all.addEventListener("click", function () {
       selectedGroup = "all";
@@ -87,7 +109,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
-      b.textContent = g.label;
+      b.textContent = g.label + " (" + (candCounts[g.key] || 0) + ")";
       b.setAttribute("aria-pressed", g.key === selectedGroup ? "true" : "false");
       b.addEventListener("click", function () {
         selectedGroup = g.key;
@@ -102,7 +124,7 @@
   function effectiveGroup(c, idx) {
     var d = decisions[idx];
     if (d && d.group) return d.group;
-    return c.suggestedGroup || "";
+    return normGroupKey(c.suggestedGroup);
   }
 
   /* ---------- live counts ---------- */
@@ -120,22 +142,30 @@
       (offline ? ' <span class="offline">(counts offline — تعدادها آفلاین)</span>' : "");
   }
   function fetchLiveCounts() {
-    fetch(LIVE_URL)
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (data) {
-        var products = (data && data.products) || [];
-        var counts = {};
-        GROUPS.forEach(function (g) { counts[g.key] = 0; });
-        products.forEach(function (p) {
-          if (p.event) counts.occasions += 1;
-          var cat = String(p.category || "").toLowerCase();
-          if (cat === "tech") counts.tech += 1;
-          else if (cat === "beauty") counts.beauty += 1;
-          else if (counts.hasOwnProperty(cat)) counts[cat] += 1;
+    var tried = 0;
+    function attempt() {
+      fetch(LIVE_URL)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (data) {
+          var products = (data && data.products) || [];
+          var counts = {};
+          GROUPS.forEach(function (g) { counts[g.key] = 0; });
+          products.forEach(function (p) {
+            if (p.event) counts.occasions += 1;
+            var cat = String(p.category || "").toLowerCase();
+            if (cat === "tech") counts.tech += 1;
+            else if (cat === "beauty") counts.beauty += 1;
+            else if (counts.hasOwnProperty(cat)) counts[cat] += 1;
+          });
+          renderCounts(counts, false);
+        })
+        .catch(function () {
+          tried += 1;
+          if (tried === 1) { setTimeout(attempt, 4000); return; }
+          renderCounts(FALLBACK_COUNTS, true);
         });
-        renderCounts(counts, false);
-      })
-      .catch(function () { renderCounts(FALLBACK_COUNTS, true); });
+    }
+    attempt();
   }
 
   /* ---------- candidates: Sheet CSV first, bundled JSON fallback ---------- */
@@ -244,6 +274,7 @@
   }
 
   function renderCards() {
+    renderChips(); // keep chip candidate counts fresh after load/decisions
     gridEl.innerHTML = "";
     if (!candidates.length) {
       filterLineEl.textContent = "";
@@ -280,7 +311,9 @@
       var d = decisions[idx];
 
       var groupOptions = GROUPS.map(function (g) {
-        var sel = (d ? d.group : (c.suggestedGroup || selectedGroup)) === g.key ? " selected" : "";
+        // Destination defaults to the suggested group automatically; Hooman
+        // changes it only when he wants a different group.
+        var sel = (d ? d.group : (normGroupKey(c.suggestedGroup) || selectedGroup)) === g.key ? " selected" : "";
         return '<option value="' + esc(g.key) + '"' + sel + '>' + esc(g.label) + '</option>';
       }).join("");
 
@@ -293,7 +326,7 @@
         '<div><dt>منبع:</dt><dd>' + esc(c.source || "—") + '</dd></div>' +
         '<div><dt>قیمت:</dt><dd>' + (c.priceBand ? esc(c.priceBand) + ' <span class="badge-guide">راهنما</span>' : "نامشخص") + '</dd></div>' +
         '<div><dt>ASIN:</dt><dd dir="ltr">' + esc(c.asin || "—") + '</dd></div>' +
-        '<div><dt>گروه پیشنهادی:</dt><dd>' + esc(GROUP_LABEL[c.suggestedGroup] || c.suggestedGroup || "—") + '</dd></div>' +
+        '<div><dt>گروه پیشنهادی:</dt><dd>' + esc(GROUP_LABEL[normGroupKey(c.suggestedGroup)] || c.suggestedGroup || "—") + '</dd></div>' +
         '</dl>' +
         '<div class="actions">' +
           '<div class="row"><label>گروه مقصد:</label><select class="group-select">' + groupOptions + '</select></div>' +
