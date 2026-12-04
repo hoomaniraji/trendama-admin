@@ -23,8 +23,10 @@
   var GROUP_LABEL = {};
   GROUPS.forEach(function (g) { GROUP_LABEL[g.key] = g.label; });
 
-  // Fallback live counts (bundled, used only when the live fetch fails). Total 52.
-  // Verified against the live service 2026-12-03 07:00 EST.
+  // Fallback live counts (bundled, used only when the live fetch fails).
+  // Verified against the live service 2026-12-03. Per-group values are
+  // correct; note the 3 occasion picks are also counted in their own
+  // category, so the displayed total excludes occasions (= 52 real picks).
   var FALLBACK_COUNTS = {
     occasions: 3, tech: 1, home: 2, kitchen: 3, tools: 4, fitness: 9,
     beauty: 9, outdoor: 4, pets: 5, jewelry: 3, fashion: 1, toys: 5, baby: 6
@@ -108,7 +110,9 @@
     var total = 0;
     var parts = GROUPS.map(function (g) {
       var n = counts[g.key] || 0;
-      total += n;
+      // Occasion picks are also counted in their own category, so they
+      // must not be added to the total again (total = 52 real picks).
+      if (g.key !== "occasions") total += n;
       return esc(g.label) + " <b>" + n + "</b>";
     });
     countsEl.innerHTML = "تعداد زنده در سایت: " + parts.join(" · ") +
