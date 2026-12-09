@@ -1,1 +1,93 @@
-[{"asin":"","description":"Bluey playhouse, Toy Insider Hot 20 2026, ages 3+","priceBand":"100+ (~$149.99 guide)","source":"Toy Insider Hot 20 2026","status":"pending","suggestedGroup":"toys","title":"Bluey Light & Surprise Heeler House","trendEvidence":"Hot 20 list, 2026 holiday guide","videoId":""},{"asin":"B0G2TC2HG8","description":"Play-Doh kitchen playset, Toy Insider Hot 20 2026, ages 3-4","priceBand":"25-50 (~$44.99 guide)","source":"Toy Insider Hot 20 2026","status":"pending","suggestedGroup":"toys","title":"Play-Doh Super Sizzlin' Kitchen Playset","trendEvidence":"Hot 20 list, 2026 holiday guide","videoId":""},{"asin":"B0G2296B3J","description":"Interactive animatronic Pikachu plush, Jazwares RealFX, ages 8+","priceBand":"50-100 (~$50-100 guide)","source":"Toy Insider Hot 20 2026; Amazon Top 100 Toys; Target Top Toys","status":"pending","suggestedGroup":"toys","title":"Pokémon Pikachu Puppetronic by RealFX","trendEvidence":"Only toy on all three lists (Toy Insider, Amazon, Target)","videoId":"FjNkREr5-yU"},{"asin":"B0DR3JPPTX","description":"Squishy sensory toys, TikTok-viral, stocking stuffer (Fuzzball Flower Power)","priceBand":"under-10 (~$9.99)","source":"Best Buy Blog trending Christmas gifts 2026; stocking-stuffer guides","status":"pending","suggestedGroup":"toys","title":"NeeDoh Collection","trendEvidence":"TikTok-viral squishy trend; stocking stuffer","videoId":""},{"asin":"B0FMS7PPHV","description":"LEGO Creator turtle builds into turtle/chameleon/frog, stocking stuffer","priceBand":"under-10 (~$9.61 CAD)","source":"Canadian stocking-stuffer guide 2026","status":"pending","suggestedGroup":"toys","title":"LEGO Creator 3-in-1 Turtle","trendEvidence":"Stocking stuffer, ~$9.61 CAD","videoId":""},{"asin":"B0CFXZG8WD","description":"Wooden toy train set, Google Holiday 100 2026 (BRIO World 36079 Starter Travel Train Set)","priceBand":"50-100 (~$59.99 USD / $79.99 CAD guide)","source":"Google Holiday 100 2026","status":"pending","suggestedGroup":"toys","title":"Classic wooden toy train set","trendEvidence":"+240% searches, Holiday 100","videoId":""},{"asin":"","description":"Ski-themed mugs, Google Holiday 100 2026 breakout search","priceBand":"","source":"Google Holiday 100 2026","status":"pending","suggestedGroup":"home","title":"Ski mugs","trendEvidence":"Breakout search, Holiday 100","videoId":""}]
+[
+  {
+    "asin": "",
+    "description": "Bluey playhouse, Toy Insider Hot 20 2026, ages 3+",
+    "priceBand": "100+ (~$149.99 guide)",
+    "source": "Toy Insider Hot 20 2026",
+    "status": "pending",
+    "suggestedGroup": "toys",
+    "categorySlug": "family-pets",
+    "subcategorySlug": "toys-screen-free-audio",
+    "title": "Bluey Light & Surprise Heeler House",
+    "trendEvidence": "Hot 20 list, 2026 holiday guide",
+    "videoId": ""
+  },
+  {
+    "asin": "B0G2TC2HG8",
+    "description": "Play-Doh kitchen playset, Toy Insider Hot 20 2026, ages 3-4",
+    "priceBand": "25-50 (~$44.99 guide)",
+    "source": "Toy Insider Hot 20 2026",
+    "status": "pending",
+    "suggestedGroup": "toys",
+    "categorySlug": "family-pets",
+    "subcategorySlug": "toys-screen-free-audio",
+    "title": "Play-Doh Super Sizzlin' Kitchen Playset",
+    "trendEvidence": "Hot 20 list, 2026 holiday guide",
+    "videoId": ""
+  },
+  {
+    "asin": "B0G2296B3J",
+    "description": "Interactive animatronic Pikachu plush, Jazwares RealFX, ages 8+",
+    "priceBand": "50-100 (~$50-100 guide)",
+    "source": "Toy Insider Hot 20 2026; Amazon Top 100 Toys; Target Top Toys",
+    "status": "pending",
+    "suggestedGroup": "toys",
+    "categorySlug": "family-pets",
+    "subcategorySlug": "toys-screen-free-audio",
+    "title": "Pokémon Pikachu Puppetronic by RealFX",
+    "trendEvidence": "Only toy on all three lists (Toy Insider, Amazon, Target)",
+    "videoId": "FjNkREr5-yU"
+  },
+  {
+    "asin": "B0DR3JPPTX",
+    "description": "Squishy sensory toys, TikTok-viral, stocking stuffer (Fuzzball Flower Power)",
+    "priceBand": "under-10 (~$9.99)",
+    "source": "Best Buy Blog trending Christmas gifts 2026; stocking-stuffer guides",
+    "status": "pending",
+    "suggestedGroup": "toys",
+    "categorySlug": "family-pets",
+    "subcategorySlug": "toys-screen-free-audio",
+    "title": "NeeDoh Collection",
+    "trendEvidence": "TikTok-viral squishy trend; stocking stuffer",
+    "videoId": ""
+  },
+  {
+    "asin": "B0FMS7PPHV",
+    "description": "LEGO Creator turtle builds into turtle/chameleon/frog, stocking stuffer",
+    "priceBand": "under-10 (~$9.61 CAD)",
+    "source": "Canadian stocking-stuffer guide 2026",
+    "status": "pending",
+    "suggestedGroup": "toys",
+    "categorySlug": "family-pets",
+    "subcategorySlug": "toys-screen-free-audio",
+    "title": "LEGO Creator 3-in-1 Turtle",
+    "trendEvidence": "Stocking stuffer, ~$9.61 CAD",
+    "videoId": ""
+  },
+  {
+    "asin": "B0CFXZG8WD",
+    "description": "Wooden toy train set, Google Holiday 100 2026 (BRIO World 36079 Starter Travel Train Set)",
+    "priceBand": "50-100 (~$59.99 USD / $79.99 CAD guide)",
+    "source": "Google Holiday 100 2026",
+    "status": "pending",
+    "suggestedGroup": "toys",
+    "categorySlug": "family-pets",
+    "subcategorySlug": "toys-screen-free-audio",
+    "title": "Classic wooden toy train set",
+    "trendEvidence": "+240% searches, Holiday 100",
+    "videoId": ""
+  },
+  {
+    "asin": "",
+    "description": "Ski-themed mugs, Google Holiday 100 2026 breakout search",
+    "priceBand": "",
+    "source": "Google Holiday 100 2026",
+    "status": "pending",
+    "suggestedGroup": "home",
+    "categorySlug": "home-kitchen",
+    "subcategorySlug": "home-essentials",
+    "title": "Ski mugs",
+    "trendEvidence": "Breakout search, Holiday 100",
+    "videoId": ""
+  }
+]
